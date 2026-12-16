@@ -17,8 +17,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png?v=2">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="assets/tenor-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -47,11 +48,17 @@
   --hover: #365487;
   --line: #a9c1e6;
   --ghost: #e7ebf3;
+  --mist: #edf1f7;
+  --grey: #a7adba;
+  --gap: clamp(4rem, 10vh, 6rem);  /* above the closing logo */
+  --sign: 1.75rem;
+  --end: clamp(4rem, 10vh, 7rem);  /* below it */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
+  position: relative;
   overflow-x: clip;
   background: var(--page);
   color: var(--text);
@@ -62,9 +69,10 @@ a { color: inherit; text-decoration: none; transition: color .2s, text-decoratio
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
 .page {
+  position: relative;
   max-width: 37rem;
   margin: 0 auto;
-  padding: clamp(3rem, 9vh, 6rem) max(1.5rem, env(safe-area-inset-left)) clamp(4rem, 10vh, 7rem);
+  padding: clamp(3rem, 9vh, 6rem) max(1.5rem, env(safe-area-inset-left)) var(--end);
 }
 
 .avatar {
@@ -117,6 +125,21 @@ h1 {
   user-select: none;
 }
 @media (max-width: 40rem) { .ghost { font-size: 22vw; word-spacing: 100vw; } } /* two lines on phones */
+/* huge, barely there КХ logo in the top right corner, cut by the edges of the screen */
+.backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.backdrop svg {
+  --size: min(56rem, 78vw);
+  --drift: 6rem;
+  position: absolute;
+  top: calc(var(--size) * -.28);
+  right: calc(var(--size) * -.27);
+  width: var(--size);
+  height: var(--size);
+  fill: var(--mist);
+}
+@media (max-width: 40rem) { .backdrop svg { --size: 112vw; right: -38vw; } }
+.ghost { --drift: -4.5rem; position: relative; }
+header { position: relative; z-index: 1; } /* above the title that runs into it */
 .projects { position: relative; margin-top: 1.5rem; list-style: none; }
 .project { position: relative; }
 .project + .project { margin-top: 3rem; }
@@ -138,6 +161,17 @@ h1 {
 .project p { margin-top: .5rem; text-wrap: pretty; }
 .project .where { margin-top: .5rem; color: var(--accent); font-size: .9375rem; }
 
+/* motion: on scroll the big logo lags behind the page, the title runs ahead */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .backdrop svg, .ghost { animation: drift linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes drift { to { transform: translateY(var(--drift)); } }
+
+/* КХ logo closes the page */
+.sign { position: relative; display: block; width: var(--sign); height: var(--sign); margin: var(--gap) auto 0; fill: var(--grey); }
+
 @media (hover: hover) {
   .social a:hover { color: var(--hover); }
   .bio a:hover { color: var(--hover); text-decoration-color: currentColor; }
@@ -149,6 +183,7 @@ h1 {
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"><svg viewBox="0 0 100 100"><path id="kh" d="M0 0L0 100L19 100L19 0ZM25 60.241L25 90.361L46 65.06L75 100L100 100L58.5 50L100 0L75 0L46 34.94L25 9.639L25 39.759L33.5 50Z"/></svg></div>
 <main class="page">
   <header>
     <img class="avatar" src="assets/avatar.webp" width="576" height="576" alt="Константин Харлин" fetchpriority="high">
@@ -192,6 +227,8 @@ h1 {
       </li>
     </ul>
   </section>
+
+  <footer><svg class="sign" viewBox="0 0 100 100" role="img" aria-label="КХ"><use href="#kh"/></svg></footer>
 </main>
 </body>
 </html>
