@@ -4,4 +4,5 @@
 
 - Публикация: GitHub Pages, ветка `main`, корень репозитория. Каждый push в `main` обновляет сайт.
 - Посмотреть локально: открыть `index.html` в браузере.
-- Шрифт: Geologica (SIL OFL, лежит в `assets/`).
+- Шрифты: Tenor Sans (имя) и Geologica (остальной текст), SIL OFL, лежат в `assets/`.
+- Иконки соцсетей: Simple Icons (CC0).
