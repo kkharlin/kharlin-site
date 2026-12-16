@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Константин Харлин</title>
+<meta name="description" content="От заблуждений к сути – разрушаю стереотипы о жизни. Сооснователь QuickRadiology и тендерного бюро КБ, автор kharlin_cars, ИТ инженер.">
+<meta name="theme-color" content="#e2e4ea">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://kharlin.com/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://kharlin.com/">
+<meta property="og:title" content="Константин Харлин">
+<meta property="og:description" content="От заблуждений к сути – разрушаю стереотипы о жизни.">
+<meta property="og:image" content="https://kharlin.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Geologica"; font-weight: 100 900; font-display: swap;
+  src: url("assets/geologica-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica"; font-weight: 100 900; font-display: swap;
+  src: url("assets/geologica-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Colours come from the portrait: its backdrop, the jacket, the eyes */
+:root {
+  --page: #e2e4ea;
+  --ink: #1d2436;
+  --text: #444b5e;
+  --accent: #35606b;
+  --line: #b9becb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--page);
+  color: var(--text);
+  font: 300 1.0625rem/1.65 "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; transition: color .2s, text-decoration-color .2s; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+.page {
+  max-width: 37rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 6rem) max(1.5rem, env(safe-area-inset-left)) clamp(4rem, 10vh, 7rem);
+}
+
+.avatar {
+  display: block;
+  width: clamp(9.5rem, 40vw, 12rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto 1.75rem;
+  border-radius: 50%;
+}
+h1 {
+  color: var(--ink);
+  font-size: clamp(1.9rem, 8.4vw, 2.9rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.bio { margin-top: 1.5rem; }
+.bio p { text-wrap: balance; }
+.bio p + p { margin-top: .4rem; }
+.bio a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: .25rem;
+  margin-top: 1.25rem;
+  list-style: none;
+  font-size: .9375rem;
+}
+.social a { display: block; padding: .6rem .75rem; color: var(--accent); }
+
+.projects { margin-top: clamp(3.5rem, 9vh, 5rem); list-style: none; }
+.project { position: relative; }
+.project + .project { margin-top: 3rem; }
+.project h2 {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+/* the whole block is the click target */
+.project h2 a::after { content: ""; position: absolute; inset: -1rem -.5rem; border-radius: 1rem; }
+.project h2 a:focus-visible { outline: none; }
+.project h2 a:focus-visible::after { outline: 2px solid var(--accent); }
+.project p { margin-top: .5rem; text-wrap: pretty; }
+.project .where { margin-top: .5rem; color: var(--accent); font-size: .9375rem; }
+
+@media (hover: hover) {
+  .bio a:hover, .social a:hover { color: var(--accent); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+  .project h2 a, .project .where { transition: color .2s; }
+  .project:hover h2 a { color: var(--accent); }
+  .project:hover .where { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <img class="avatar" src="assets/avatar.webp" width="576" height="576" alt="Константин Харлин" fetchpriority="high">
+    <h1>Константин Харлин</h1>
+    <div class="bio">
+      <p>От заблуждений к сути&nbsp;– разрушаю стереотипы о&nbsp;жизни.</p>
+      <p>Пытливый ум в&nbsp;поисках счастья.</p>
+      <p>Сооснователь <a href="https://www.instagram.com/quickradiology/">@quickradiology</a>, тендерного бюро&nbsp;КБ, автор&nbsp;<a href="https://www.instagram.com/kharlin_cars/">@kharlin_cars</a>, ИТ&nbsp;инженер.</p>
+      <p>Глаза боятся, а&nbsp;руки из&nbsp;жопы.</p>
+    </div>
+    <nav aria-label="Соцсети">
+      <ul class="social">
+        <li><a href="https://www.instagram.com/kkharlin/" rel="me">Instagram</a></li>
+        <li><a href="https://www.threads.com/@kkharlin" rel="me">Threads</a></li>
+        <li><a href="https://t.me/kkharlin" rel="me">Telegram</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section aria-label="Проекты">
+    <ul class="projects">
+      <li class="project">
+        <h2><a href="https://t.me/kharlin_sleep_bot">Ритм Сна</a></h2>
+        <p>Тест в&nbsp;Телеграме, который покажет, кто вы: жаворонок, голубь или сова. 19&nbsp;вопросов по&nbsp;научной методике MEQ, а&nbsp;в&nbsp;конце&nbsp;– персональный PDF с&nbsp;рекомендациями по&nbsp;сну и&nbsp;режиму дня. Бесплатно.</p>
+        <p class="where">@kharlin_sleep_bot</p>
+      </li>
+      <li class="project">
+        <h2><a href="https://quickradiology.com/">QuickRadiology</a></h2>
+        <p>Онлайн-сервис для врачей-рентгенологов с&nbsp;готовыми шаблонами и&nbsp;протоколами МРТ, КТ, рентгена и&nbsp;УЗИ. Помогает писать заключения в&nbsp;разы быстрее и&nbsp;с&nbsp;меньшим числом опечаток. Работает прямо в&nbsp;браузере.</p>
+        <p class="where">quickradiology.com</p>
+      </li>
+      <li class="project">
+        <h2><a href="https://tender-kb.ru/">Тендерное бюро КБ</a></h2>
+        <p>Помогаем бизнесу участвовать в&nbsp;госзакупках по&nbsp;44-ФЗ и&nbsp;223-ФЗ. Ищем подходящие тендеры, готовим документы и&nbsp;подаем заявки. Работаем удаленно по&nbsp;всей России.</p>
+        <p class="where">tender-kb.ru</p>
+      </li>
+      <li class="project">
+        <h2><a href="https://www.instagram.com/kharlin_cars/">kharlin_cars</a></h2>
+        <p>Блог об&nbsp;автомобилях без стереотипов. Разбираю мифы и&nbsp;заблуждения с&nbsp;помощью физики и&nbsp;цифр, даю практические советы. С&nbsp;акцентом на&nbsp;удовольствие от&nbsp;вождения.</p>
+        <p class="where">@kharlin_cars</p>
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
